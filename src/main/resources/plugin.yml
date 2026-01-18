@@ -1,0 +1,80 @@
+name: SimpleEssentials
+version: '${project.version}'
+main: fi.makelord95.simpleEssentials.SimpleEssentials
+api-version: '1.21'
+author: Makelord95
+description: A simple Minecraft server essentials plugin.
+
+permissions:
+  simpleessentials.home:
+    description: Teleport to your home.
+    default: true
+
+  simpleessentials.sethome:
+    description: Set your home location.
+    default: true
+
+  simpleessentials.homes:
+    description: List your homes.
+    default: true
+
+  simpleessentials.delhome:
+    description: Delete your home.
+    default: true
+
+  simpleessentials.tpa:
+    description: Send a teleport request to another player.
+    default: true
+
+  simpleessentials.tphere:
+    description: Send a teleport request to another player to come to you.
+    default: true
+
+  simpleessentials.tpaccept:
+    description: Accept a teleport request.
+    default: true
+
+  simpleessentials.tpdeny:
+    description: Deny a teleport request.
+    default: true
+
+  commands:
+    home:
+      description: Teleport to your home.
+      usage: /home [homeName]
+      permission: simpleessentials.home
+
+    sethome:
+      description: Set your home location.
+      usage: /sethome [homeName]
+      permission: simpleessentials.sethome
+
+    homes:
+      description: List your homes.
+      usage: /homes
+      permission: simpleessentials.homes
+
+    delhome:
+      description: Delete your home.
+      usage: /delhome [homeName]
+      permission: simpleessentials.delhome
+
+    tpa:
+      description: Send a teleport request to another player.
+      usage: /tpa <player>
+      permission: simpleessentials.tpa
+
+    tphere:
+      description: Send a teleport request to another player to come to you.
+      usage: /tphere <player>
+      permission: simpleessentials.tphere
+
+    tpaccept:
+      description: Accept a teleport request.
+      usage: /tpaccept
+      permission: simpleessentials.tpaccept
+
+    tpdeny:
+      description: Deny a teleport request.
+      usage: /tpdeny
+      permission: simpleessentials.tpdeny
