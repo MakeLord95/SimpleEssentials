@@ -1,80 +1,84 @@
 name: SimpleEssentials
-version: '${project.version}'
+version: '${version}'
 main: fi.makelord95.simpleEssentials.SimpleEssentials
 api-version: '1.21'
 author: Makelord95
 description: A simple Minecraft server essentials plugin.
 
+commands:
+  home:
+    description: Teleport to a saved home.
+    usage: /home <name>
+    permission: simpleessentials.home
+
+  sethome:
+    description: Save your current location as a home.
+    usage: /sethome <name>
+    permission: simpleessentials.sethome
+
+  homes:
+    description: List all your saved homes.
+    usage: /homes
+    permission: simpleessentials.homes
+
+  delhome:
+    description: Delete a saved home.
+    usage: /delhome <name>
+    permission: simpleessentials.delhome
+
+  tpa:
+    description: Send a teleport request to a player.
+    usage: /tpa <player>
+    permission: simpleessentials.tpa
+
+  tphere:
+    description: Request a player to teleport to you.
+    usage: /tphere <player>
+    permission: simpleessentials.tphere
+
+  tpaccept:
+    description: Accept an incoming teleport request.
+    usage: /tpaccept
+    permission: simpleessentials.tpaccept
+
+  tpdeny:
+    description: Deny an incoming teleport request.
+    usage: /tpdeny
+    permission: simpleessentials.tpdeny
+
 permissions:
   simpleessentials.home:
-    description: Teleport to your home.
+    description: Teleport to a saved home.
     default: true
 
   simpleessentials.sethome:
-    description: Set your home location.
+    description: Save your current location as a home.
     default: true
 
   simpleessentials.homes:
-    description: List your homes.
+    description: List all your saved homes.
     default: true
 
+  simpleessentials.homes.others:
+    description: List another player's saved homes.
+    default: op
+
   simpleessentials.delhome:
-    description: Delete your home.
+    description: Delete a saved home.
     default: true
 
   simpleessentials.tpa:
-    description: Send a teleport request to another player.
+    description: Send a teleport request to a player.
     default: true
 
   simpleessentials.tphere:
-    description: Send a teleport request to another player to come to you.
+    description: Request a player to teleport to you.
     default: true
 
   simpleessentials.tpaccept:
-    description: Accept a teleport request.
+    description: Accept an incoming teleport request.
     default: true
 
   simpleessentials.tpdeny:
-    description: Deny a teleport request.
+    description: Deny an incoming teleport request.
     default: true
-
-  commands:
-    home:
-      description: Teleport to your home.
-      usage: /home [homeName]
-      permission: simpleessentials.home
-
-    sethome:
-      description: Set your home location.
-      usage: /sethome [homeName]
-      permission: simpleessentials.sethome
-
-    homes:
-      description: List your homes.
-      usage: /homes
-      permission: simpleessentials.homes
-
-    delhome:
-      description: Delete your home.
-      usage: /delhome [homeName]
-      permission: simpleessentials.delhome
-
-    tpa:
-      description: Send a teleport request to another player.
-      usage: /tpa <player>
-      permission: simpleessentials.tpa
-
-    tphere:
-      description: Send a teleport request to another player to come to you.
-      usage: /tphere <player>
-      permission: simpleessentials.tphere
-
-    tpaccept:
-      description: Accept a teleport request.
-      usage: /tpaccept
-      permission: simpleessentials.tpaccept
-
-    tpdeny:
-      description: Deny a teleport request.
-      usage: /tpdeny
-      permission: simpleessentials.tpdeny
