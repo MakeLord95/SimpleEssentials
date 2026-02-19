@@ -2,16 +2,21 @@ package fi.makelord95.simpleEssentials.command;
 
 import fi.makelord95.simpleEssentials.SimpleEssentials;
 import fi.makelord95.simpleEssentials.database.HomeRepository;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.sql.SQLException;
+import java.util.UUID;
+import java.util.logging.Level;
 
 public class SetHomeCommand implements CommandExecutor {
+
     private final HomeRepository repository;
     private final SimpleEssentials plugin;
 
@@ -20,36 +25,66 @@ public class SetHomeCommand implements CommandExecutor {
         this.plugin = plugin;
     }
 
+    private float normalizeYaw(float yaw) {
+        // Bring into [-180, 180)
+        yaw = ((yaw % 360) + 360) % 360;
+        if (yaw >= 180) yaw -= 360;
+
+        return Math.round(yaw / 90f) * 90f;
+    }
+
     @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
-        // Check if commandSender is Player or not
-        if (!(commandSender instanceof Player player)) {
-            commandSender.sendMessage("Only players can use this command.");
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NonNull [] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("Only players can use this command.");
             return true;
         }
 
-        // Check if the command has the correct amount of arguments
-        if (strings.length != 1) {
-            commandSender.sendMessage("Usage: /sethome <home_name>");
+        if (args.length != 1) {
+            sender.sendMessage("Usage: /sethome <home_name>");
             return true;
         }
 
-        // Check the dimension the player is trying to set their home in
         if (player.getWorld().getEnvironment() != World.Environment.NORMAL) {
-            commandSender.sendMessage("You can only set homes in the Overworld.");
+            sender.sendMessage("You can only set homes in the Overworld.");
             return true;
         }
 
-        // Check if the player already has set max amount of homes
+        UUID uuid = player.getUniqueId();
+        String homeName = args[0].toLowerCase();
+
         try {
-            if (repository.getHomes(player.getUniqueId().toString()).size() >= plugin.getConfig().getInt("max-homes")) {
-                commandSender.sendMessage("You have reached the maximum number of homes.");
+            int maxHomes = plugin.getConfig().getInt("max-homes");
+            int currentHomes = repository.countHomes(uuid);
+
+            boolean isUpdating = repository.getHome(uuid, homeName) != null;
+
+            if (!isUpdating && currentHomes >= maxHomes) {
+                sender.sendMessage("You have reached the maximum number of homes (" + maxHomes + ").");
                 return true;
             }
+
+            Location loc = player.getLocation();
+
+            float normalizedYaw = normalizeYaw(loc.getYaw());
+
+            repository.setHome(
+                    uuid,
+                    homeName,
+                    player.getWorld().getUID(),
+                    loc.getX(),
+                    loc.getY(),
+                    loc.getZ(),
+                    normalizedYaw,
+                    0f
+            );
+
+            sender.sendMessage("Home \"" + homeName + "\" set successfully.");
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            plugin.getLogger().log(Level.SEVERE, "Database error while setting home for " + player.getName(), e);
+            sender.sendMessage("An internal error occurred. Please contact an administrator.");
         }
 
-        return false;
+        return true;
     }
 }
