@@ -1,51 +1,74 @@
 plugins {
     id 'java'
-    id("xyz.jpenilla.run-paper") version "2.3.1"
+    id 'xyz.jpenilla.run-paper' version '2.3.1'
 }
 
 group = 'fi.makelord95'
 version = '1.0-SNAPSHOT'
 
+// ─── Versions ────────────────────────────────────────────────────────────────
+def paperVersion = '1.21.11-R0.1-SNAPSHOT'
+def mockBukkitVersion = '4.101.0'
+def junitVersion = '5.12.2'
+def junitPlatform = '1.12.2'
+def sqliteVersion = '3.51.2.0'
+
+// ─── Repositories ────────────────────────────────────────────────────────────
 repositories {
     mavenCentral()
     maven {
-        name = "papermc-repo"
-        url = "https://repo.papermc.io/repository/maven-public/"
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
     }
 }
 
+// ─── Force JUnit 5 (MockBukkit pulls JUnit 6 transitively) ───────────────────
+configurations.configureEach {
+    resolutionStrategy {
+        force "org.junit.jupiter:junit-jupiter:${junitVersion}"
+        force "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+        force "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+        force "org.junit.jupiter:junit-jupiter-params:${junitVersion}"
+        force "org.junit.platform:junit-platform-commons:${junitPlatform}"
+        force "org.junit.platform:junit-platform-engine:${junitPlatform}"
+        force "org.junit.platform:junit-platform-launcher:${junitPlatform}"
+    }
+}
+
+// ─── Dependencies ────────────────────────────────────────────────────────────
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    compileOnly "io.papermc.paper:paper-api:${paperVersion}"
+
+    testImplementation "io.papermc.paper:paper-api:${paperVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.junit.platform:junit-platform-launcher:${junitPlatform}"
+    testImplementation "org.mockbukkit.mockbukkit:mockbukkit-v1.21:${mockBukkitVersion}"
+    testImplementation "org.xerial:sqlite-jdbc:${sqliteVersion}"  // bundled by Paper at runtime, needed for tests
 }
 
-tasks {
-    runServer {
-        // Configure the Minecraft version for our task.
-        // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("1.21")
-    }
-}
-
-def targetJavaVersion = 21
+// ─── Java ─────────────────────────────────────────────────────────────────────
 java {
-    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
-    sourceCompatibility = javaVersion
-    targetCompatibility = javaVersion
-    if (JavaVersion.current() < javaVersion) {
-        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
-    }
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release.set(21)
+}
 
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
-        options.release.set(targetJavaVersion)
+// ─── Tasks ───────────────────────────────────────────────────────────────────
+tasks.runServer {
+    minecraftVersion('1.21.11')
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events('PASSED', 'SKIPPED', 'FAILED')
     }
 }
 
-processResources {
+tasks.processResources {
     def props = [version: version]
     inputs.properties props
     filteringCharset 'UTF-8'
