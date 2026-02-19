@@ -12,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class HomesTest {
 
+    World world;
     private ServerMock mock;
     private SimpleEssentials plugin;
     private PlayerMock playerMock;
-    World world;
 
     @BeforeEach
     public void setUp() {

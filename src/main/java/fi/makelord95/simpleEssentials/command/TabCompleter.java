@@ -25,7 +25,7 @@ public class TabCompleter implements org.bukkit.command.TabCompleter {
     public List<String> onTabComplete(@NonNull CommandSender sender, @NonNull Command command, @NonNull String alias, String @NonNull [] args) {
         if (!(sender instanceof Player player)) return null;
 
-        if (command.getName().equalsIgnoreCase("home") ){//|| command.getName().equalsIgnoreCase("delhome")) {
+        if (command.getName().equalsIgnoreCase("home")) {//|| command.getName().equalsIgnoreCase("delhome")) {
             if (args.length == 1) {
                 try {
                     String prefix = args[0].toLowerCase();

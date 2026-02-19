@@ -1,5 +1,4 @@
 import fi.makelord95.simpleEssentials.SimpleEssentials;
-import fi.makelord95.simpleEssentials.models.Home;
 import org.bukkit.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -8,16 +7,15 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoadPluginTest {
 
+    World world;
     private ServerMock mock;
     private SimpleEssentials plugin;
     private PlayerMock playerMock;
-    World world;
 
     @BeforeEach
     public void setUp() {

@@ -13,10 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TabAutocompleteTest {
+    World world;
     private ServerMock mock;
     private PlayerMock playerMock;
     private SimpleEssentials plugin;
-    World world;
 
     @BeforeEach
     public void setUp() {

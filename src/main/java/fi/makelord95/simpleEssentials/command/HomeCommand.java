@@ -3,7 +3,6 @@ package fi.makelord95.simpleEssentials.command;
 import fi.makelord95.simpleEssentials.database.HomeRepository;
 import fi.makelord95.simpleEssentials.models.Home;
 import fi.makelord95.simpleEssentials.service.HomeService;
-import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;

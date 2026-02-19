@@ -1,10 +1,7 @@
 package fi.makelord95.simpleEssentials.database;
 
 import fi.makelord95.simpleEssentials.models.Home;
-import org.bukkit.Bukkit;
-import org.jetbrains.annotations.NotNull;
 
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;

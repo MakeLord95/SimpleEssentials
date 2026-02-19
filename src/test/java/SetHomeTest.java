@@ -9,14 +9,15 @@ import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SetHomeTest {
 
+    World world;
     private ServerMock mock;
     private PlayerMock playerMock;
     private SimpleEssentials plugin;
-    World world;
 
     @BeforeEach
     public void setUp() {
