@@ -65,6 +65,9 @@ You can customize the maximum number of homes per player in the `config.yml` fil
 ```yaml
 # How many homes can players have
 max-homes: 5
+
+# Whether players can set homes in other dimensions
+cross-dimension-homes: false
 ```
 
 ---
