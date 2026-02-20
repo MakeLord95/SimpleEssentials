@@ -19,6 +19,10 @@ It is designed for performance, minimal footprint, and predictable behavior.
 
 ### Teleport Requests
 
+**Status: Not implemented — scheduled for future release**
+
+These features are planned but are not available in the current version.
+
 - `/tpa` request system
 - `/tphere` request system
 - `/tpaccept` and `/tpdeny`
