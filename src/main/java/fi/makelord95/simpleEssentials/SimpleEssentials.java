@@ -1,12 +1,13 @@
 package fi.makelord95.simpleEssentials;
 
-import fi.makelord95.simpleEssentials.command.HomeCommand;
-import fi.makelord95.simpleEssentials.command.HomesCommand;
-import fi.makelord95.simpleEssentials.command.SetHomeCommand;
-import fi.makelord95.simpleEssentials.command.TabCompleter;
+import fi.makelord95.simpleEssentials.command.home.DelHomeCommand;
+import fi.makelord95.simpleEssentials.command.home.HomeCommand;
+import fi.makelord95.simpleEssentials.command.home.HomesCommand;
+import fi.makelord95.simpleEssentials.command.home.SetHomeCommand;
 import fi.makelord95.simpleEssentials.database.DatabaseManager;
 import fi.makelord95.simpleEssentials.database.HomeRepository;
 import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -34,16 +35,15 @@ public class SimpleEssentials extends JavaPlugin {
         }
 
         HomeRepository homeRepository = new HomeRepository(databaseManager);
-        TabCompleter tabCompleter = new TabCompleter(homeRepository, this);
 
-        registerCommand("sethome", new SetHomeCommand(homeRepository, this), null);
-        registerCommand("home", new HomeCommand(homeRepository, this), tabCompleter);
-        registerCommand("homes", new HomesCommand(homeRepository, this), tabCompleter);
-//        registerCommand("delhome", new DelHomeCommand(homeRepository, this), tabCompleter);
-//        registerCommand("tpa", new TpaCommand(this), null);
-//        registerCommand("tphere", new TpHereCommand(this), null);
-//        registerCommand("tpaccept", new TpAcceptCommand(this), null);
-//        registerCommand("tpdeny", new TpDenyCommand(this), null);
+        registerCommand("sethome", new SetHomeCommand(homeRepository, this));
+        registerCommand("home", new HomeCommand(homeRepository, this));
+        registerCommand("homes", new HomesCommand(homeRepository, this));
+        registerCommand("delhome", new DelHomeCommand(homeRepository, this));
+//        registerCommand("tpa", new TpaCommand(this));
+//        registerCommand("tphere", new TpHereCommand(this));
+//        registerCommand("tpaccept", new TpAcceptCommand(this));
+//        registerCommand("tpdeny", new TpDenyCommand(this));
     }
 
     @Override
@@ -55,10 +55,12 @@ public class SimpleEssentials extends JavaPlugin {
         return databaseManager;
     }
 
-    private void registerCommand(String name, CommandExecutor executor, org.bukkit.command.TabCompleter tabCompleter) {
+    private void registerCommand(String name, CommandExecutor executor) {
         var command = Objects.requireNonNull(getCommand(name));
+
         command.setExecutor(executor);
-        if (tabCompleter != null) {
+
+        if (executor instanceof TabCompleter tabCompleter) {
             command.setTabCompleter(tabCompleter);
         }
     }
