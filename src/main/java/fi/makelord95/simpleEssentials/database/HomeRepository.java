@@ -93,13 +93,13 @@ public class HomeRepository {
         return homes;
     }
 
-    public void deleteHome(String playerUuid, String homeName) throws SQLException {
+    public void deleteHome(UUID playerUuid, String homeName) throws SQLException {
         String sql = """
                 DELETE FROM homes WHERE player_uuid = ? AND home_name = ?
                 """;
         try (var connection = databaseManager.getConnection();
              var statement = connection.prepareStatement(sql)) {
-            statement.setString(1, playerUuid);
+            statement.setString(1, playerUuid.toString());
             statement.setString(2, homeName);
             statement.executeUpdate();
         }
