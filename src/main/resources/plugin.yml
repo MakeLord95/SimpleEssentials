@@ -51,6 +51,10 @@ permissions:
     description: Teleport to a saved home.
     default: true
 
+  simpleessentials.home.others:
+    description: Teleport to another player's saved home.
+    default: op
+
   simpleessentials.sethome:
     description: Save your current location as a home.
     default: true
