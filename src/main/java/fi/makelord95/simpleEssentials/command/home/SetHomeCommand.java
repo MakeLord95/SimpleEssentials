@@ -1,4 +1,4 @@
-package fi.makelord95.simpleEssentials.command;
+package fi.makelord95.simpleEssentials.command.home;
 
 import fi.makelord95.simpleEssentials.SimpleEssentials;
 import fi.makelord95.simpleEssentials.database.HomeRepository;
@@ -41,7 +41,7 @@ public class SetHomeCommand implements CommandExecutor {
         }
 
         if (args.length != 1) {
-            sender.sendMessage("Usage: /sethome <home_name>");
+            sender.sendMessage("Usage: /sethome <name>");
             return true;
         }
 
@@ -50,14 +50,14 @@ public class SetHomeCommand implements CommandExecutor {
             return true;
         }
 
-        UUID uuid = player.getUniqueId();
+        UUID playerUuid = player.getUniqueId();
         String homeName = args[0].toLowerCase();
 
         try {
             int maxHomes = plugin.getConfig().getInt("max-homes");
-            int currentHomes = repository.countHomes(uuid);
+            int currentHomes = repository.countHomes(playerUuid);
 
-            boolean isUpdating = repository.getHome(uuid, homeName) != null;
+            boolean isUpdating = repository.getHome(playerUuid, homeName) != null;
 
             if (!isUpdating && currentHomes >= maxHomes) {
                 sender.sendMessage("You have reached the maximum number of homes (" + maxHomes + ").");
@@ -69,7 +69,7 @@ public class SetHomeCommand implements CommandExecutor {
             float normalizedYaw = normalizeYaw(loc.getYaw());
 
             repository.setHome(
-                    uuid,
+                    playerUuid,
                     homeName,
                     player.getWorld().getUID(),
                     loc.getX(),
