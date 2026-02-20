@@ -73,7 +73,7 @@ public class SetHomeTest {
         playerMock.performCommand("sethome");
         String message = playerMock.nextMessage();
         assertNotNull(message);
-        assertTrue(message.contains("Usage: /sethome <home_name>"), "Player should receive usage message when using the command incorrectly.");
+        assertTrue(message.contains("Usage: /sethome <name>"), "Player should receive usage message when using the command incorrectly.");
     }
 
     @Test
@@ -101,5 +101,14 @@ public class SetHomeTest {
         String message = playerMock.nextMessage();
         assertNotNull(message);
         assertTrue(message.contains("Home \"testhome\" set successfully."), "Player should receive success message when updating an existing home.");
+    }
+
+    @Test
+    public void testNonPlayerSetHome() {
+        mock.dispatchCommand(mock.getConsoleSender(), "sethome testhome");
+        String message = mock.getConsoleSender().nextMessage();
+
+        assertNotNull(message);
+        assertTrue(message.contains("Only players can use this command."), "Console should receive error message when trying to set a home.");
     }
 }

@@ -115,4 +115,14 @@ public class HomesTest {
         assertTrue(message.contains("OtherPlayer's homes:"), "Message should indicate the other player's homes.");
         assertTrue(message.contains("testhome"), "Message should contain the home name of the other player.");
     }
+
+
+    @Test
+    public void testNonPlayerListHomes() {
+        mock.dispatchCommand(mock.getConsoleSender(), "homes OtherPlayer");
+        String message = mock.getConsoleSender().nextMessage();
+
+        assertNotNull(message);
+        assertTrue(message.contains("Only players can use this command."), "Console should receive error message when trying to list homes." + "Received message: " + message);
+    }
 }
