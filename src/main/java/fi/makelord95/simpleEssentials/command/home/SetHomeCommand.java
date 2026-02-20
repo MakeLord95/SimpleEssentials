@@ -45,7 +45,7 @@ public class SetHomeCommand implements CommandExecutor {
             return true;
         }
 
-        if (player.getWorld().getEnvironment() != World.Environment.NORMAL) {
+        if (!plugin.getConfig().getBoolean("cross-dimension-homes") && player.getWorld().getEnvironment() != World.Environment.NORMAL) {
             sender.sendMessage("You can only set homes in the Overworld.");
             return true;
         }
