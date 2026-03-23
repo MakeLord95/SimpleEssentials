@@ -69,11 +69,19 @@ public class SetHomeTest {
     }
 
     @Test
-    public void testPlayerSetHomeIncorrectUsage() {
+    public void testPlayerSetHomeDefaultName() {
         playerMock.performCommand("sethome");
         String message = playerMock.nextMessage();
         assertNotNull(message);
-        assertTrue(message.contains("Usage: /sethome <name>"), "Player should receive usage message when using the command incorrectly.");
+        assertTrue(message.contains("Home \"home\" set successfully."), "Player should receive success message when setting a home with the default name.");
+    }
+
+    @Test
+    public void testPlayerSetHomeTooManyArgs() {
+        playerMock.performCommand("sethome one two");
+        String message = playerMock.nextMessage();
+        assertNotNull(message);
+        assertTrue(message.contains("Usage: /sethome [homeName]"), "Player should receive usage message when too many arguments are provided.");
     }
 
     @Test
