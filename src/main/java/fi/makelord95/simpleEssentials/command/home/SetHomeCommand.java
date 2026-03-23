@@ -40,21 +40,27 @@ public class SetHomeCommand implements CommandExecutor {
             return true;
         }
 
-        if (args.length != 1) {
-            sender.sendMessage("Usage: /sethome <name>");
-            return true;
-        }
-
         if (!plugin.getConfig().getBoolean("cross-dimension-homes") && player.getWorld().getEnvironment() != World.Environment.NORMAL) {
             sender.sendMessage("You can only set homes in the Overworld.");
             return true;
         }
 
         UUID playerUuid = player.getUniqueId();
-        String homeName = args[0].toLowerCase();
+
+        String homeName;
+
+        if (args.length == 0) {
+            homeName = "home";
+        } else if (args.length == 1) {
+            homeName = args[0].toLowerCase();
+        } else {
+            sender.sendMessage("Usage: /sethome [homeName]");
+            return true;
+        }
 
         try {
-            int maxHomes = plugin.getConfig().getInt("max-homes");
+            int maxHomes = plugin.getConfig().getInt("max-homes", 5);
+
             int currentHomes = repository.countHomes(playerUuid);
 
             boolean isUpdating = repository.getHome(playerUuid, homeName) != null;

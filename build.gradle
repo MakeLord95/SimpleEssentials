@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'fi.makelord95'
-version = '0.1.1'
+version = '0.1.2'
 
 // ─── Versions ────────────────────────────────────────────────────────────────
 def paperVersion = '1.21.11-R0.1-SNAPSHOT'
